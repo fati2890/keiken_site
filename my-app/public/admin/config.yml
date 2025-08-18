@@ -1,0 +1,38 @@
+# Mode dev local : pas d'auth, via le proxy `npx decap-server`
+local_backend: true
+
+backend:
+  # En local le "name" importe peu, mais il doit exister.
+  # Tu pourras le remplacer par "github" quand tu passeras en prod.
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"  # où les images sont sauvegardées dans le repo
+public_folder: "/uploads"       # l'URL publique correspondante
+
+# Optionnel : workflow brouillon/review/publish
+# publish_mode: editorial_workflow
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "home"
+        label: "Home"
+        file: "content/home.md"
+        fields:
+          - label: "Title"
+            name: "title"
+            widget: "string"
+          - label: "Date"
+            name: "date"
+            widget: "datetime"
+          - label: "Cats"
+            name: "cats"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Body"
+            name: "body"
+            widget: "markdown"
